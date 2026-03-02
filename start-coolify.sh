@@ -12,6 +12,17 @@ export PORT="${PORT:-8082}"
 export API_PORT="${API_PORT:-8080}"
 export DB_SKIP_MIGRATIONS="${DB_SKIP_MIGRATIONS:-1}"
 
+# Allow legacy MYSQL_URI env name used in some deployments.
+if [[ -z "${DB_URI:-}" && -n "${MYSQL_URI:-}" ]]; then
+  export DB_URI="${MYSQL_URI}"
+fi
+
+# Prevent accidental port collision between frontend and backend.
+if [[ "${PORT}" == "${API_PORT}" ]]; then
+  echo "[coolify] WARNING: PORT and API_PORT are equal (${PORT}). Adjusting API_PORT to 8080."
+  export API_PORT=8080
+fi
+
 # If API_BASE is not provided, point the frontend proxy to the backend in this same container.
 export API_BASE="${API_BASE:-http://127.0.0.1:${API_PORT}}"
 
@@ -42,6 +53,12 @@ echo "[coolify] Backend internal port: ${API_PORT}"
 echo "[coolify] API_BASE: ${API_BASE}"
 echo "[coolify] DB_SKIP_MIGRATIONS: ${DB_SKIP_MIGRATIONS}"
 echo "[coolify] SKIP_FRONTEND_BUILD: ${SKIP_FRONTEND_BUILD}"
+
+if [[ -z "${DB_URI:-}" ]]; then
+  echo "[coolify] ERROR: Missing DB_URI (or MYSQL_URI)."
+  echo "[coolify] Set DB_URI in Coolify environment variables."
+  exit 1
+fi
 
 cd "${FRONTEND_DIR}"
 if [[ ! -d node_modules || ! -x node_modules/.bin/react-scripts ]]; then

@@ -67,9 +67,15 @@ func uriToDSN(uri string) (string, error) {
 func Connect() (*gorm.DB, error) {
 	_ = godotenv.Load()
 
-	dburi := os.Getenv("DB_URI")
+	dburi := strings.TrimSpace(os.Getenv("DB_URI"))
 	if dburi == "" {
-		return nil, fmt.Errorf("DB_URI no está definido en el entorno")
+		dburi = strings.TrimSpace(os.Getenv("MYSQL_URI"))
+		if dburi != "" {
+			log.Printf("[DB] DB_URI vacío, usando MYSQL_URI")
+		}
+	}
+	if dburi == "" {
+		return nil, fmt.Errorf("DB_URI/MYSQL_URI no está definido en el entorno")
 	}
 	dsn, err := uriToDSN(dburi)
 	if err != nil {
