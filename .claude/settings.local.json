@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(find:*)",
+      "Bash(go build:*)",
+      "Bash(npx react-scripts build)",
+      "Bash(echo:*)",
+      "Bash(python3 -m json.tool:*)",
+      "Bash(pgrep:*)",
+      "Bash(lsof:*)",
+      "Bash(xargs kill:*)"
+    ]
+  }
+}

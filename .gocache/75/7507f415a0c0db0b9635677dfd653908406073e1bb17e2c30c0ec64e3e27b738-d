@@ -1,0 +1,12 @@
+./billing_config.go
+./billing_fixed_cost.go
+./billing_report.go
+./caja.go
+./categoria.go
+./gasto.go
+./log.go
+./nomina.go
+./role_config.go
+./role_view.go
+./transaccion.go
+./user.go
